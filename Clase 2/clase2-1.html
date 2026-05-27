@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos esenciales para el navegador y los motores de búsqueda -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiquetas Fundamentales del &lt;head&gt; (HTML Puro)</title>
+</head>
+<body>
+
+    <h1>Etiquetas Fundamentales en el &lt;head&gt; de HTML</h1>
+    <p>
+        La sección <code>&lt;head&gt;</code> de un documento HTML es un contenedor para metadatos (datos sobre los datos) y no se muestra en el navegador. Contiene información esencial para la página.
+    </p>
+
+    <h2>Lista de Etiquetas Principales:</h2>
+    <ul>
+        <li>
+            <strong><code>&lt;title&gt;</code>:</strong> Define el título del documento. Este texto aparece en la pestaña o en la barra de título del navegador y es crucial para el SEO (optimización para motores de búsqueda) y para los marcadores/favoritos del usuario.
+        </li>
+        
+        <li>
+            <strong><code>&lt;meta&gt;</code>:</strong> Proporciona metadatos que no pueden ser definidos por otras etiquetas. Es muy versátil. Los usos más comunes son:
+            <ul>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code>: Especifica la codificación de caracteres del documento. UTF-8 es el estándar y permite mostrar correctamente acentos, la letra "ñ" y otros símbolos.</li>
+                <li><code>&lt;meta name="viewport" content="..."&gt;</code>: Controla cómo se muestra la página en dispositivos móviles, siendo fundamental para el diseño web adaptable (responsive design).</li>
+                <li><code>&lt;meta name="description" content="..."&gt;</code>: Proporciona una breve descripción de la página, que los motores de búsqueda suelen mostrar en sus resultados.</li>
+            </ul>
+        </li>
+
+        <li>
+            <strong><code>&lt;link&gt;</code>:</strong> Se utiliza para vincular el documento HTML con recursos externos. Su uso más común es para enlazar una hoja de estilos CSS externa, que define la apariencia y el diseño de la página.
+        </li>
+
+        <li>
+            <strong><code>&lt;style&gt;</code>:</strong> Permite escribir reglas de CSS directamente dentro del archivo HTML. Es útil para estilos pequeños o específicos de una sola página, aunque para proyectos más grandes se prefiere usar la etiqueta <code>&lt;link&gt;</code> para enlazar un archivo CSS externo.
+        </li>
+
+        <li>
+            <strong><code>&lt;script&gt;</code>:</strong> Se usa para incrustar o hacer referencia a código ejecutable, generalmente JavaScript. Permite añadir interactividad, animaciones y funcionalidades complejas a la página web.
+        </li>
+
+        <li>
+            <strong><code>&lt;base&gt;</code>:</strong> Especifica la URL base que se usará para todas las URLs relativas (como imágenes o enlaces) dentro del documento. Es menos común, pero útil en ciertos escenarios.
+        </li>
+    </ul>
+
+</body>
+</html>

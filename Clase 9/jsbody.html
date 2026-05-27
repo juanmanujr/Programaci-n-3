@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>JS en el Body</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const app = document.getElementById('app');
+        const ahora = new Date().toLocaleString();
+        app.innerHTML = `<h1>Hello World</h1> <p>Fecha y hora: ${ahora}</p>`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica - JavaScript</title>
+    <style>
+        /* CSS básico para mejorar la apariencia */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background-color: #0f0f1a;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a3e;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e0e0e0;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 2px solid #4a6ee0;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0c0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #2a2a3e;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            outline: none;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        input:focus, select:focus {
+            border-color: #4a6ee0;
+        }
+
+        input::placeholder {
+            color: #6a6a7e;
+        }
+
+        .operation-select {
+            background-color: #1a1a2e;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-calcular {
+            background-color: #4a6ee0;
+            color: white;
+        }
+
+        .btn-limpiar {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .result-area {
+            background-color: #1a1a2e;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 4px solid #4a6ee0;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #b0b0c0;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e0e0e0;
+            word-break: break-word;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .history-section {
+            margin-top: 25px;
+            border-top: 2px solid #2a2a3e;
+            padding-top: 20px;
+        }
+
+        .history-title {
+            font-weight: 600;
+            color: #b0b0c0;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .history-list li {
+            background-color: #1a1a2e;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #c0c0d0;
+            border-left: 3px solid #4a6ee0;
+            font-family: monospace;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #6a6a7e;
+            font-size: 14px;
+            padding: 15px;
+            font-style: italic;
+        }
+
+        /* Scrollbar personalizada */
+        .history-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .history-list::-webkit-scrollbar-track {
+            background: #1a1a2e;
+            border-radius: 10px;
+        }
+
+        .history-list::-webkit-scrollbar-thumb {
+            background: #2a2a3e;
+            border-radius: 10px;
+        }
+
+        .history-list::-webkit-scrollbar-thumb:hover {
+            background: #4a6ee0;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Calculadora Basica</h1>
+        
+        <!-- Campo para primer número -->
+        <div class="input-group">
+            <label>Numero 1:</label>
+            <input type="number" id="num1" placeholder="Ejemplo: 15" step="any">
+        </div>
+
+        <!-- Campo para segundo número -->
+        <div class="input-group">
+            <label>Numero 2:</label>
+            <input type="number" id="num2" placeholder="Ejemplo: 5" step="any">
+        </div>
+
+        <!-- Selector de operación -->
+        <div class="input-group">
+            <label>Operacion:</label>
+            <select id="operation" class="operation-select">
+                <option value="suma">Suma (+)</option>
+                <option value="resta">Resta (-)</option>
+                <option value="multiplicacion">Multiplicacion (x)</option>
+                <option value="division">Division (/)</option>
+            </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="buttons">
+            <button class="btn-calcular" id="calcularBtn">Calcular</button>
+            <button class="btn-limpiar" id="limpiarBtn">Limpiar</button>
+        </div>
+
+        <!-- Área de resultado -->
+        <div class="result-area">
+            <div class="result-label">RESULTADO:</div>
+            <div class="result-value" id="resultadoDisplay">---</div>
+            <div id="errorMsg" class="error-message"></div>
+        </div>
+
+        <!-- Historial de operaciones (Feature Nivel 3) -->
+        <div class="history-section">
+            <div class="history-title">
+                Historial (ultimas 5 operaciones)
+            </div>
+            <ul id="historyList" class="history-list">
+                <li class="empty-history">No hay operaciones aun</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Esperar a que el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // ---- Selección de elementos del DOM ----
+            const num1Input = document.getElementById('num1');
+            const num2Input = document.getElementById('num2');
+            const operationSelect = document.getElementById('operation');
+            const calcularBtn = document.getElementById('calcularBtn');
+            const limpiarBtn = document.getElementById('limpiarBtn');
+            const resultadoDisplay = document.getElementById('resultadoDisplay');
+            const errorMsgDiv = document.getElementById('errorMsg');
+            const historyList = document.getElementById('historyList');
+
+            // ---- Arreglo para almacenar el historial (máximo 5) ----
+            let historialOperaciones = [];
+
+            // ---- Función para actualizar la interfaz del historial ----
+            function actualizarHistorialUI() {
+                // Limpiar la lista actual
+                historyList.innerHTML = '';
+                
+                // Si no hay historial, mostrar mensaje
+                if (historialOperaciones.length === 0) {
+                    const emptyItem = document.createElement('li');
+                    emptyItem.className = 'empty-history';
+                    emptyItem.textContent = 'No hay operaciones aun';
+                    historyList.appendChild(emptyItem);
+                    return;
+                }
+                
+                // Recorremos el historial
+                historialOperaciones.forEach(operacionTexto => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = operacionTexto;
+                    historyList.appendChild(listItem);
+                });
+            }
+            
+            // ---- Función para agregar una operación al historial (manteniendo solo 5) ----
+            function agregarAlHistorial(operacionTexto) {
+                // Agregar el nuevo registro
+                historialOperaciones.push(operacionTexto);
+                
+                // Si supera 5 elementos, eliminar el más antiguo (primer elemento)
+                if (historialOperaciones.length > 5) {
+                    historialOperaciones.shift();
+                }
+                
+                // Refrescar la UI del historial
+                actualizarHistorialUI();
+            }
+            
+            // ---- Función principal para realizar el cálculo ----
+            function calcular() {
+                // Limpiar mensajes de error previos
+                errorMsgDiv.textContent = '';
+                
+                // Obtener los valores de los inputs y convertirlos a número con parseFloat
+                const valor1 = parseFloat(num1Input.value);
+                const valor2 = parseFloat(num2Input.value);
+                
+                // Validar si los campos están vacíos o no son números válidos
+                if (isNaN(valor1)) {
+                    errorMsgDiv.textContent = 'Error: Ingrese un numero valido en el campo Numero 1';
+                    resultadoDisplay.textContent = 'Error';
+                    return;
+                }
+                
+                if (isNaN(valor2)) {
+                    errorMsgDiv.textContent = 'Error: Ingrese un numero valido en el campo Numero 2';
+                    resultadoDisplay.textContent = 'Error';
+                    return;
+                }
+                
+                // Obtener la operación seleccionada
+                const operacion = operationSelect.value;
+                
+                // Variables para el resultado y para el símbolo de operación
+                let resultado;
+                let simboloOperacion = '';
+                let operacionValida = true;
+                
+                // Realizar la operación usando if/else
+                if (operacion === 'suma') {
+                    resultado = valor1 + valor2;
+                    simboloOperacion = '+';
+                } 
+                else if (operacion === 'resta') {
+                    resultado = valor1 - valor2;
+                    simboloOperacion = '-';
+                } 
+                else if (operacion === 'multiplicacion') {
+                    resultado = valor1 * valor2;
+                    simboloOperacion = 'x';
+                } 
+                else if (operacion === 'division') {
+                    // Manejo especial para división entre cero
+                    if (valor2 === 0) {
+                        errorMsgDiv.textContent = 'Error: No se puede dividir entre cero';
+                        resultadoDisplay.textContent = 'Error';
+                        operacionValida = false;
+                    } else {
+                        resultado = valor1 / valor2;
+                        simboloOperacion = '/';
+                    }
+                } 
+                else {
+                    errorMsgDiv.textContent = 'Operacion no reconocida';
+                    resultadoDisplay.textContent = 'Error';
+                    operacionValida = false;
+                }
+                
+                // Si la operación no es válida, salimos de la función
+                if (!operacionValida) {
+                    return;
+                }
+                
+                // Redondear el resultado a 2 decimales (Feature Nivel 2)
+                const resultadoFormateado = resultado.toFixed(2);
+                
+                // Actualizar el display del resultado
+                resultadoDisplay.textContent = resultadoFormateado;
+                
+                // Crear texto para el historial
+                let textoHistorial = `${valor1} ${simboloOperacion} ${valor2} = ${resultadoFormateado}`;
+                
+                // Agregar al historial (Nivel 3)
+                agregarAlHistorial(textoHistorial);
+            }
+            
+            // ---- Función para limpiar todos los campos y el resultado (Nivel 1) ----
+            function limpiarTodo() {
+                // Limpiar los inputs de texto
+                num1Input.value = '';
+                num2Input.value = '';
+                // Resetear el selector de operación a valor por defecto (suma)
+                operationSelect.value = 'suma';
+                // Limpiar el display del resultado
+                resultadoDisplay.textContent = '---';
+                // Limpiar mensaje de error
+                errorMsgDiv.textContent = '';
+            }
+            
+            // ---- Configuración de eventos ----
+            calcularBtn.addEventListener('click', calcular);
+            limpiarBtn.addEventListener('click', limpiarTodo);
+            
+            // ---- Feature adicional: Permitir calcular con tecla 'Enter' ----
+            function onEnterKey(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    calcular();
+                }
+            }
+            
+            // Añadir listener a los campos de entrada para escuchar Enter
+            num1Input.addEventListener('keypress', onEnterKey);
+            num2Input.addEventListener('keypress', onEnterKey);
+            
+            // Inicializar UI del historial (vacío)
+            actualizarHistorialUI();
+        });
+    </script>
+</body>
+</html>

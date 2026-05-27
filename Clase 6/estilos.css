@@ -1,0 +1,50 @@
+body {
+    background-color: #1a1a1a;
+    font-family: Arial,sans-serif;
+}
+
+h1{
+    text-align: center;
+    color: white;
+}
+
+.contenedor{
+    width: 350px;
+    margin: 50px auto;
+    background-color: #2c2c2c;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px black;
+    color: white;
+    text-align: center;
+}
+
+.imagen {
+    width: 120px;
+    height: 120 px;
+    border-radius: 50%;
+    margin-bottom: #555:
+}
+
+.dato{
+    text-aling: left;
+    margin: 10px 0;
+}
+
+.dato strong{
+    display: inline-block;
+    width: 100px;
+}
+
+.perfil a {
+    color: lightgreen;
+    text-decoration: none;
+    font-weight: bold;
+
+}
+
+.contenedor: hover{
+    transform: scale(1.03);
+    transition: 0.3s;
+
+}
